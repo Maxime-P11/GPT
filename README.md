@@ -47,3 +47,25 @@ Custom Vocabulary:
         - launch dataset_tokenizer_python/create_vocab.py, it might take a while depending on the size of the subset you use
         - to change the size of the subset go into the file, and at line 8 change split="train[:8192]" to split="train[:SIZE_SUBSET]" where SIZE_SUBSET is the size of the subset you want, on this setting it takes around 1 hour
         - Once you updated vocabulary, in  inference.py at line 12 change START_TOKEN = 278 (wich is currently the token "Once upon a time, ") to the appropriate beggining token
+
+
+Model Architecture :
+-currently it is traing with the following :
+    - vocabulary size(vocab_size) = 2048
+    - dimmension fo the embedding vector(d_model) = 128
+    - context size(max_sequence_len) = 128
+    - numbers of heads in the multihead attention block (num_heads) = 4
+    - number of transformer block (num_attention_block) = 4
+    - hidden dimension of the fully connected eural network(hidden_dim) = 512
+    - learning rate(lr) = 0.001
+    - temperature (temperature) = 0.6 (for inference only)
+
+    - with the current settings, the model has 1,053,440 parameters
+- if you want to change those hyperparameters :
+      1) delete current model by deleting model_param.pt
+      2) change those parameters both in model/model_train.py line 27 and in inference.py line 15
+      3) if you changed vocab_size, you will have to retokenize dataset refer to Custom Vocabulary in README
+      4) if you changed max_sequence_len, also change it in dataset_tokenizer_python/model_train_test_pair_builder line 14, and run the file
+      5) restart training from scratch, refer to Training in README
+  
+  

@@ -1,7 +1,7 @@
 Transformer implementation
 A transformer language model implemented in Python using PyTorch, with a custom BPE tokenizer implemented in C++ and integrated using pybind11.
 
-<b>Features :</b>
+# Features :
 - Transformer architecture implemented in pytorch
 - multi_head attention block coded from scratch without : torch.nn.functional.scaled_dot_product_attention
 - python/C++ integration with pybind11
@@ -9,14 +9,14 @@ A transformer language model implemented in Python using PyTorch, with a custom 
 - Training of the model with the ability to resume interrupted training
 - text generation and inference
 
-<b>Requirements :</b>
+# Requirements :
 - Python 3.13 (recommanded)
 - Pytorch
 - datasets from Hugging Face
 - Pybind11 (optional if you only do inference)
 
 
-<b>Installation : </b>
+# Installation : 
 - create a .venv environnement preferrably in python 3.13 (optional if you only do inference)
 - add the following library :
     - torch
@@ -24,33 +24,42 @@ A transformer language model implemented in Python using PyTorch, with a custom 
     - datasets
  
 
-<b>Inference :</b>
-    - lauching inference.py will print generated text starting with the token "Once upon a time, "
-    - if you want to change the starting token, change START_TOKEN, at line 12
-    - if you want to change the inference function, change inference method in the class GenerativePretrainedTransformer located in model/model.py
-    - if you want to do something else with the data generated, it is stored in current_gen 
-
-<b>Training :</b>
-    - to train the model, first tokenize the dataset for that, launch dataset_tokenizer_python/tokenize_dataset.py, it might take 1-4 hours depending on your processor.
-    - then launch dataset_tokenizer_python/model_train_test_pair_builder.py to build training example, it should only take a few minutes
-    - then train the model lauch model/model_train.py
-    - the model is saved when it prints : f"model saved at {PATH_RELATIVE}"
-    - this line is printed whenever there is a new best test loss
-    - you can quit the training at anytime by pressinc Ctrl + C
-    - to resume just lauch the file again, if it succeded it will print : "loaded saved model", if a new model is created, it will print "created new model"
-    - to start the training from scratch, delete model_param.pt
+# Inference :
+- lauching inference.py will print generated text starting with the token "Once upon a time, "
+- if you want to change the starting token, change START_TOKEN, at line 12
+- if you want to change the inference function, change inference method in the class GenerativePretrainedTransformer (line 279) located in `model/model.py`
+- if you want to do something else with the data generated, it is stored in the variable current_gen 
 
 
-<b>Custom Vocabulary:</b>
-    - if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: 
-        -python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
-    - to update vocabulary after changing c++ or if you want to change vocab size :
-        - launch dataset_tokenizer_python/create_vocab.py, it might take a while depending on the size of the subset you use
-        - to change the size of the subset go into the file, and at line 8 change split="train[:8192]" to split="train[:SIZE_SUBSET]" where SIZE_SUBSET is the size of the subset you want, on this setting it takes around 1 hour
-        - Once you updated vocabulary, in  inference.py at line 12 change START_TOKEN = 278 (wich is currently the token "Once upon a time, ") to the appropriate beggining token
+
+# Training :
+- to train the model, first tokenize the dataset for that, `launch dataset_tokenizer_python/tokenize_dataset.py`, it might take 1-4 hours depending on your processor.
+- then launch `dataset_tokenizer_python/model_train_test_pair_builder.py` to build training example, it should only take a few minutes
+- then train the model `lauch model/model_train.py`
+- the model is saved when it prints : f"model saved at {PATH_RELATIVE}"
+- this line is printed whenever there is a new best test loss
+- you can quit the training at anytime by pressinc Ctrl + C
+- to resume just lauch the file again, if it succeded it will print : "loaded saved model", if a new model is created, it will print "created new model"
+- to start the training from scratch, delete `model_param.pt`
 
 
-<b>Model Architecture :</b>
+# Custom Vocabulary:
+if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: 
+```bash
+python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
+```
+### Updating vocabulary
+to update vocabulary after changing c++ or if you want to change vocab size, run :
+```bash
+dataset_tokenizer_python/create_vocab.py
+```
+> **Note:** This might take a while depending on the size of the subset you use
+1. **to change the subset size** Open `create_vocab.py`and go to line **8**to change `split="train[:8192]"`to : split="train[:SIZE_SUBSET]"
+    *(Replace `SIZE_SUBSET`with you disired subset size.)*
+2. **Update the start token:** Once the vocabulary is updated, open `ìnference.py` and go to line **12**. Change `START_TOKEN = 278` (which currently corresponds to the token `"Once upon a time"`) to the appropriate beginning token ID for your new vocabulary: START_TOKEN = NEW_TOKEN_ID
+   *(Replace `NEW_TOKEN_ID` with the index of your toke in vocabulary)*
+
+# Model Architecture :
 -currently it is traing with the following :
     - vocabulary size(vocab_size) = 2048
     - dimmension fo the embedding vector(d_model) = 128
@@ -69,14 +78,14 @@ A transformer language model implemented in Python using PyTorch, with a custom 
       4) if you changed max_sequence_len, also change it in dataset_tokenizer_python/model_train_test_pair_builder line 14, and run the file
       5) restart training from scratch, refer to Training in README
 
-<b>Dataset :</b>
+# Dataset :
 - I use a clean version of TinyStories, found at this url : https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean made by karpathy, the original is found at this url : https://huggingface.co/datasets/roneneldan/TinyStories and was created by roneneldan and generated by GPT-3.5 and 4.0. I use this dataset since it has a low vocabulary, since it contains story understandble by 4 years old, he clean version onyl ommit 0.46%, but singnificantly improve quality by discarding useless characters to only contain those character : zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA\n !"$',-.0123456789:;?, and reject stories that doesn't finish with : '.', '!', '"' or '?'
 
-<b>Other details :</b>
+# Other details :
 - I used AdamW optimizer with betas=(0.9, 0.95) and weight_decay=0.1
 - I used a batch size of 32
 - If you quit training and resume it, the epoch counter will not be acurate since you started back to the beginning of the epoch but still has the progress of the sub_epoch trainging
   
-<b>Result :</b>
+# Result :
 TODO
 

@@ -1,7 +1,7 @@
 Transformer implementation
 A transformer language model implemented in Python using PyTorch, with a custom BPE tokenizer implemented in C++ and integrated using pybind11.
 
-<b>Features :<\b>
+<b>Features :</b>
 - Transformer architecture implemented in pytorch
 - multi_head attention block coded from scratch without : torch.nn.functional.scaled_dot_product_attention
 - python/C++ integration with pybind11

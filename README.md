@@ -42,7 +42,8 @@ Training :
 
 
 Custom Vocabulary:
-    - if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
+    - if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: 
+        -python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
     - to update vocabulary after changing c++ or if you want to change vocab size :
         - launch dataset_tokenizer_python/create_vocab.py, it might take a while depending on the size of the subset you use
         - to change the size of the subset go into the file, and at line 8 change split="train[:8192]" to split="train[:SIZE_SUBSET]" where SIZE_SUBSET is the size of the subset you want, on this setting it takes around 1 hour
@@ -59,7 +60,6 @@ Model Architecture :
     - hidden dimension of the fully connected eural network(hidden_dim) = 512
     - learning rate(lr) = 0.001
     - temperature (temperature) = 0.6 (for inference only)
-
     - with the current settings, the model has 1,053,440 parameters, it can run comfortably without a GPU
     
 - if you want to change those hyperparameters :

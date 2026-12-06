@@ -25,26 +25,25 @@ Installation :
  
 Usage :
 -Inference :
-    lauching inference.py will print generated text starting with the token "Once upon a time, "
-    if you want to change the starting token, change START_TOKEN, at line 12
-    if you want to change the inference function, change inference method in the class GenerativePretrainedTransformer located in model/model.py
-    if you want to do something else with the data generated, it is stored in current_gen 
+    - lauching inference.py will print generated text starting with the token "Once upon a time, "
+    - if you want to change the starting token, change START_TOKEN, at line 12
+    - if you want to change the inference function, change inference method in the class GenerativePretrainedTransformer located in model/model.py
+    - if you want to do something else with the data generated, it is stored in current_gen 
 
 -Training :
-    to train the model, first tokenize the dataset for that, launch dataset_tokenizer_python/tokenize_dataset.py, it might take 1-4 hours depending on your processor.
-    then launch dataset_tokenizer_python/model_train_test_pair_builder.py to build training example, it should only take a few minutes
-    then train the model lauch model/model_train.py
-    the model is saved when it prints : f"model saved at {PATH_RELATIVE}"
-    this line is printed whenever there is a new best test loss
-    you can quit the training at anytime by pressinc Ctrl + C
-    to resume just lauch the file again, if it succeded it will print : "loaded saved model", if a new model is created, it will print "created new model"
-    to start the training from scratch, delete model_param.pt
+    - to train the model, first tokenize the dataset for that, launch dataset_tokenizer_python/tokenize_dataset.py, it might take 1-4 hours depending on your processor.
+    - then launch dataset_tokenizer_python/model_train_test_pair_builder.py to build training example, it should only take a few minutes
+    - then train the model lauch model/model_train.py
+    - the model is saved when it prints : f"model saved at {PATH_RELATIVE}"
+    - this line is printed whenever there is a new best test loss
+    - you can quit the training at anytime by pressinc Ctrl + C
+    - to resume just lauch the file again, if it succeded it will print : "loaded saved model", if a new model is created, it will print "created new model"
+    - to start the training from scratch, delete model_param.pt
 
 
-Custom Vocabulary:
--   if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
--   to update vocabulary after changing c++ or if you want to change vocab size :
-    - launch dataset_tokenizer_python/create_vocab.py, it might take a while depending on the size of the subset you use
-    - to change the size of the subset go into the file, and at line 8 change split="train[:8192]" to split="train[:SIZE_SUBSET]" where SIZE_SUBSET is the size of the subset you want, on this setting it takes around 1 hour
-
-    - Once you updated vocabulary, in  inference.py at line 12 change START_TOKEN = 278 (wich is currently the token "Once upon a time, ") to the appropriate beggining token
+- Custom Vocabulary:
+    - if you want to change the vocab function in c++ or use a different python version for tokenizing the dataset, run this command into the .venv environnement: python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
+    - to update vocabulary after changing c++ or if you want to change vocab size :
+        - launch dataset_tokenizer_python/create_vocab.py, it might take a while depending on the size of the subset you use
+        - to change the size of the subset go into the file, and at line 8 change split="train[:8192]" to split="train[:SIZE_SUBSET]" where SIZE_SUBSET is the size of the subset you want, on this setting it takes around 1 hour
+        - Once you updated vocabulary, in  inference.py at line 12 change START_TOKEN = 278 (wich is currently the token "Once upon a time, ") to the appropriate beggining token

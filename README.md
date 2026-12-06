@@ -23,7 +23,7 @@ Installation :
     - pybind11 
     - datasets
  
-Usage :
+
 Inference :
     - lauching inference.py will print generated text starting with the token "Once upon a time, "
     - if you want to change the starting token, change START_TOKEN, at line 12

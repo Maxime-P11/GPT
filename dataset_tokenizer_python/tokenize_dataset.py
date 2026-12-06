@@ -38,10 +38,3 @@ if __name__ == "__main__":
 
     print(f"Finished tokenizing in {time.time() - ti:.3f}s")
     tokenized_dataset.save_to_disk("tokenized_dataset_train")
-
-
-#print("finished tokenizing dataset")
-#tokenized_dataset = [torch.tensor(tok, dtype=torch.int16) for tok in tokenized_dataset]
-#torch.save(tokenized_dataset, "tokenized_dataset_train.pt")
-
-#print("finished")

@@ -81,6 +81,7 @@ I use a clean version of TinyStories, found at this url : https://huggingface.co
 - I used AdamW optimizer with betas=(0.9, 0.95) and weight_decay=0.1
 - I used a batch size of 32
 - If you quit training and resume it, the epoch counter will not be acurate since you started back to the beginning of the epoch but still has the progress of the sub_epoch trainging
+- In inferrence.py, I would advise, for better result, using high frequency words in the dataset such as : "Lily", "Tim", "Mia", "Sam", "bird", "dog," "cat", "bear", "fish", "play" or "friend".
   
 # Result :
 TODO

@@ -25,8 +25,8 @@ A transformer language model implemented in Python using PyTorch, with a custom 
  
 
 # Inference :
-- lauching inference.py will print generated text starting with the token "Once upon a time, "
-- if you want to change the starting token, change START_TOKEN, at line 12
+- lauch inference.py
+- then input the beginning of the story, I would advise starting with "Once upon a time, " since most stories in the dataset beginning by that
 - if you want to change the inference function, change inference method in the class GenerativePretrainedTransformer (line 279) located in `model/model.py`
 - if you want to do something else with the data generated, it is stored in the variable current_gen 
 

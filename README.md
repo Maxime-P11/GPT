@@ -52,10 +52,8 @@ python BPE_tokenizer/setup.py build_ext --build-lib=dataset_tokenizer_python
 to update vocabulary after changing c++ or if you want to change vocab size, run : dataset_tokenizer_python/create_vocab.py
 
 This might take a while depending on the size of the subset you use
-1. to change the subset size Open `create_vocab.py`and go to line 8 to change `split="train[:8192]"`to : split="train[:SIZE_SUBSET]"
+- to change the subset size Open `create_vocab.py`and go to line 8 to change `split="train[:8192]"`to : `split="train[:SIZE_SUBSET]"`
    
-2. Update the start token: Once the vocabulary is updated, open `ìnference.py` and go to line 12. Change `START_TOKEN = 278` (which currently corresponds to the token `"Once upon a time"`) to the appropriate beginning token ID for your new vocabulary: START_TOKEN = NEW_TOKEN_ID
-   (Replace `NEW_TOKEN_ID` with the index of your toke in vocabulary)
 
 # Model Architecture :
 - currently it is traing with the following :

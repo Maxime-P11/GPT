@@ -1,5 +1,6 @@
 from model.model import GenerativePretrainedTransformer
 from pickle import load
+from dataset_tokenizer_python.create_vocab_BPE import tokenize
 
 import torch
 
@@ -9,8 +10,7 @@ from os import path
 with open("dataset_tokenizer_python/token_vocab.pkl", "rb") as fp:
     vocab = load(fp)
 
-START_TOKEN = 278 #with this training START_TOKEN 278 = "Once upon a time, "
-MAX_NUM_TOKEN = 1024
+MAX_NUM_TOKEN = 4096
 
 gpt = GenerativePretrainedTransformer(
     vocab_size = len(vocab), 
@@ -38,7 +38,11 @@ else:
 
 curr_token_num = 0
 
-current_gen = torch.tensor([START_TOKEN,], dtype=torch.int32)
+inp_str = input("Enter the beginning of the story : \n")
+
+current_gen = tokenize([inp_str], vocab, False)[0]
+current_gen = torch.tensor(current_gen, dtype=torch.int32)
+print("\033[F" +inp_str, end="", flush=True)
 
 while curr_token_num<MAX_NUM_TOKEN : 
     current_gen = gpt.inference(current_gen)
@@ -47,8 +51,4 @@ while curr_token_num<MAX_NUM_TOKEN :
         #break before printing "<|EOS|>"
         break
 
-    string = ""
-    for token in current_gen:
-        
-        string+=vocab[token]
-    print(string,'\n')
+    print(vocab[current_gen[-1]], end="", flush=True)
